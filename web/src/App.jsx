@@ -320,7 +320,7 @@ function App() {
   const tagActive = (tag) => parseQuery(query).includes(tag)
 
   const scoreLabel = (score) => (score > 0 ? `匹配度：${score} 分` : '')
-  const MERIDIANS = ['六经', '太阳病', '阳明病', '少阳病', '太阴病', '少阴病', '厥阴病']
+  const MERIDIANS = ['六经', '太阳病', '阳明病', '少阳病', '太阴病', '少阴病', '厥阴病', '杂病']
   const MERIDIAN_COLORS = {
     '六经': '#FAF8F5',
     太阳病: '#E0F2F1',
@@ -328,7 +328,8 @@ function App() {
     少阳病: '#F1F8E9',
     太阴病: '#FFF8E1',
     少阴病: '#F3E5F5',
-    厥阴病: '#FFF3E0'
+    厥阴病: '#FFF3E0',
+    杂病: '#E8EAF6'
   }
 
   return (
