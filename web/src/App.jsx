@@ -10,6 +10,7 @@ function App() {
   const [notice, setNotice] = useState('') // 顶部提示
   const [meridian, setMeridian] = useState('六经') // 六经筛选
   const [modernDiseaseTags, setModernDiseaseTags] = useState([]) // 动态生成的现代病标签
+  const [showPrescriptionModal, setShowPrescriptionModal] = useState(false) // 抓药单弹窗
 
   const SYMPTOM_TAGS = [
     '发热',
@@ -429,10 +430,136 @@ function App() {
                   </div>
                 </div>
               )}
+
+              <button 
+                onClick={() => setShowPrescriptionModal(true)}
+                style={{
+                  marginTop: 24,
+                  width: '100%',
+                  padding: '14px 20px',
+                  background: '#364F6B',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: 8,
+                  fontSize: 15,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8
+                }}
+              >
+                📄 生成抓药单
+              </button>
             </div>
           )}
         </div>
       </section>
+
+      {showPrescriptionModal && selected && (
+        <div 
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'rgba(0,0,0,0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000
+          }}
+          onClick={() => setShowPrescriptionModal(false)}
+        >
+          <div 
+            style={{
+              background: '#fff',
+              borderRadius: 12,
+              padding: 24,
+              maxWidth: 400,
+              width: '90%',
+              boxShadow: '0 4px 20px rgba(0,0,0,0.15)'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 style={{ 
+              margin: '0 0 16px 0', 
+              fontSize: 20, 
+              color: '#364F6B',
+              textAlign: 'center',
+              fontFamily: '"Noto Serif SC", serif'
+            }}>
+              {selected.formula_name}
+            </h3>
+            <div style={{
+              background: '#FDFBF7',
+              border: '1px solid #E8E2D9',
+              borderRadius: 8,
+              padding: 16,
+              marginBottom: 16,
+              maxHeight: 300,
+              overflow: 'auto'
+            }}>
+              {(selected.ingredients || []).map((it, i) => (
+                <div key={i} style={{
+                  padding: '8px 0',
+                  borderBottom: i < (selected.ingredients?.length || 0) - 1 ? '1px dashed #E8E2D9' : 'none',
+                  fontSize: 15
+                }}>
+                  {it.herb} - {it.amount}
+                </div>
+              ))}
+            </div>
+            <div style={{
+              textAlign: 'center',
+              fontSize: 12,
+              color: '#888',
+              marginBottom: 16,
+              fontStyle: 'italic'
+            }}>
+              仅供参考，请医师审核
+            </div>
+            <button 
+              onClick={() => {
+                const text = `${selected.formula_name}\n${(selected.ingredients || []).map(it => `${it.herb} ${it.amount}`).join('\n')}\n\n仅供参考，请医师审核`
+                navigator.clipboard.writeText(text)
+                alert('已复制到剪贴板！')
+              }}
+              style={{
+                width: '100%',
+                padding: '12px 20px',
+                background: '#B22222',
+                color: '#fff',
+                border: 'none',
+                borderRadius: 8,
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              📋 复制文本
+            </button>
+            <button 
+              onClick={() => setShowPrescriptionModal(false)}
+              style={{
+                width: '100%',
+                padding: '10px 20px',
+                marginTop: 10,
+                background: '#FAF8F5',
+                color: '#666',
+                border: '1px solid #D4C5B0',
+                borderRadius: 8,
+                fontSize: 14,
+                cursor: 'pointer'
+              }}
+            >
+              关闭
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
