@@ -16,7 +16,7 @@ function App() {
   const toxicHerbs = ["附子", "半夏", "细辛", "甘遂", "大戟", "芫花", "乌头", "天南星", "巴豆", "商陆", "牵牛子"]
   const specialHerbs = ["附子", "乌头", "麻黄", "石膏", "大黄", "芒硝"]
 
-  // 智能加减建议匹配逻辑
+  // 智能加减建议匹配逻辑 - 优化版本
   const getSmartModifications = (formula, userSymptoms) => {
     if (!formula?.modifications || !userSymptoms?.length) return []
     
@@ -25,16 +25,66 @@ function App() {
     
     formula.modifications.forEach(mod => {
       const condition = mod.condition.toLowerCase()
-      // 检查用户症状是否匹配加减法的条件
-      const isMatch = symptoms.some(symptom => 
-        condition.includes(symptom) || 
-        symptom.includes(condition.replace(/若|者/g, ''))
-      )
+      
+      // 更智能的匹配算法
+      const isMatch = symptoms.some(symptom => {
+        // 直接包含匹配
+        if (condition.includes(symptom)) return true
+        
+        // 关键词变体匹配
+        const symptomVariants = {
+          '口渴': ['渴', '口干', '舌燥'],
+          '发热': ['热', '发烧', '身热'],
+          '恶寒': ['寒', '怕冷', '畏寒'],
+          '汗出': ['汗', '出汗', '自汗'],
+          '头痛': ['头疼', '头胀'],
+          '腹痛': ['肚子疼', '腹疼', '腹中痛'],
+          '心悸': ['心慌', '心跳', '怔忡'],
+          '小便不利': ['尿少', '尿不利', '小便少'],
+          '咳嗽': ['咳', '嗽'],
+          '呕吐': ['呕', '吐', '恶心'],
+          '下利': ['腹泻', '泄泻', '拉肚子'],
+          '便秘': ['大便干', '便难', '便结'],
+          '胸满': ['胸闷', '胸胀', '胸中满'],
+          '胁下痞硬': ['胁痛', '胁胀', '两胁不适'],
+          '项背强痛': ['项强', '背痛', '颈项强'],
+          '手足厥冷': ['四肢冷', '手脚冷', '厥冷'],
+          '脉微': ['脉弱', '脉细', '脉沉微']
+        }
+        
+        // 检查症状及其变体
+        const variants = symptomVariants[symptom] || []
+        const allTerms = [symptom, ...variants]
+        
+        return allTerms.some(term => condition.includes(term))
+      })
       
       if (isMatch) {
         matched.push({
           ...mod,
-          matchedSymptoms: symptoms.filter(s => condition.includes(s) || condition.replace(/若|者/g, '').includes(s))
+          matchedSymptoms: symptoms.filter(s => {
+            const variants = {
+              '口渴': ['渴', '口干', '舌燥'],
+              '发热': ['热', '发烧', '身热'],
+              '恶寒': ['寒', '怕冷', '畏寒'],
+              '汗出': ['汗', '出汗', '自汗'],
+              '头痛': ['头疼', '头胀'],
+              '腹痛': ['肚子疼', '腹疼', '腹中痛'],
+              '心悸': ['心慌', '心跳', '怔忡'],
+              '小便不利': ['尿少', '尿不利', '小便少'],
+              '咳嗽': ['咳', '嗽'],
+              '呕吐': ['呕', '吐', '恶心'],
+              '下利': ['腹泻', '泄泻', '拉肚子'],
+              '便秘': ['大便干', '便难', '便结'],
+              '胸满': ['胸闷', '胸胀', '胸中满'],
+              '胁下痞硬': ['胁痛', '胁胀', '两胁不适'],
+              '项背强痛': ['项强', '背痛', '颈项强'],
+              '手足厥冷': ['四肢冷', '手脚冷', '厥冷'],
+              '脉微': ['脉弱', '脉细', '脉沉微']
+            }[s] || []
+            const allTerms = [s, ...variants]
+            return allTerms.some(term => condition.includes(term))
+          })
         })
       }
     })
