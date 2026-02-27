@@ -40,6 +40,29 @@
       "风寒感冒",
       "无汗症",
       "鼻塞"
+    ],
+    "modifications": [
+      {
+        "condition": "若喘而胸满者",
+        "add_herbs": [],
+        "remove_herbs": ["杏仁"],
+        "reason": "喘而胸满为表邪偏重，去杏仁之降泄，使麻黄专于宣肺平喘",
+        "source": "《伤寒论》麻黄汤变方参考"
+      },
+      {
+        "condition": "若鼻衄者",
+        "add_herbs": [],
+        "remove_herbs": ["桂枝"],
+        "reason": "衄为热伤血络，去桂枝之辛温，防止助热动血",
+        "source": "《伤寒论》第46条"
+      },
+      {
+        "condition": "若恶寒甚，脉沉细者",
+        "add_herbs": [{"herb": "附子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "恶寒甚、脉沉细为阳虚外感，加附子温阳解表",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -87,6 +110,57 @@
       "风寒感冒",
       "营卫不和",
       "反复感冒"
+    ],
+    "modifications": [
+      {
+        "condition": "若项背强几几，反汗出恶风者",
+        "add_herbs": [{"herb": "葛根", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "项背强几几为津液不布、经络不和，加葛根生津舒筋",
+        "source": "《伤寒论》第14条（桂枝加葛根汤）"
+      },
+      {
+        "condition": "若素有喘病，又感风寒者",
+        "add_herbs": [{"herb": "厚朴", "amount": "9g"}, {"herb": "杏仁", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "喘家新感，加厚朴、杏仁降气平喘",
+        "source": "《伤寒论》第18条（桂枝加厚朴杏子汤）"
+      },
+      {
+        "condition": "若发汗后，遂漏不止，恶风，小便难，四肢微急",
+        "add_herbs": [{"herb": "附子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "汗多亡阳，加附子温经复阳、固表止汗",
+        "source": "《伤寒论》第20条（桂枝加附子汤）"
+      },
+      {
+        "condition": "若下之后，脉促胸满者",
+        "add_herbs": [],
+        "remove_herbs": ["芍药"],
+        "reason": "胸满为阳郁，去芍药之阴敛，使药力上行",
+        "source": "《伤寒论》第21条（桂枝去芍药汤）"
+      },
+      {
+        "condition": "若下之后，脉促胸满，微寒者",
+        "add_herbs": [{"herb": "附子", "amount": "9g"}],
+        "remove_herbs": ["芍药"],
+        "reason": "微寒为阳虚，去芍药加附子温阳散寒",
+        "source": "《伤寒论》第22条（桂枝去芍药加附子汤）"
+      },
+      {
+        "condition": "若素有胸中痞硬，气上冲胸，起则头眩",
+        "add_herbs": [{"herb": "茯苓", "amount": "12g"}, {"herb": "白术", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "心下痞硬、头眩为水气上冲，加茯苓、白术健脾利水",
+        "source": "《伤寒论》第67条（苓桂术甘汤证）"
+      },
+      {
+        "condition": "若见身黄，脉浮少欲愈者",
+        "add_herbs": [],
+        "remove_herbs": [],
+        "reason": "身黄为湿热郁蒸，可考虑桂枝加葛根汤类方透邪外出",
+        "source": "《伤寒论》桂枝汤变方参考"
+      }
     ]
   },
   {
@@ -144,6 +218,57 @@
       "慢性胃炎",
       "胃食管反流",
       "情绪抑郁"
+    ],
+    "modifications": [
+      {
+        "condition": "若胸中烦而不呕者",
+        "add_herbs": [{"herb": "瓜蒌实", "amount": "一枚"}],
+        "remove_herbs": ["半夏", "人参"],
+        "reason": "胸中烦者，热壅气郁，去人参之补、半夏之燥，加瓜蒌实开胸清热",
+        "source": "《伤寒论》第96条"
+      },
+      {
+        "condition": "若渴，去半夏",
+        "add_herbs": [{"herb": "人参", "amount": "9g"}, {"herb": "天花粉", "amount": "12g"}],
+        "remove_herbs": ["半夏"],
+        "reason": "渴为津伤，去半夏之燥，加人参、天花粉生津止渴",
+        "source": "《伤寒论》第96条"
+      },
+      {
+        "condition": "若腹中痛者",
+        "add_herbs": [{"herb": "芍药", "amount": "9g"}],
+        "remove_herbs": ["黄芩"],
+        "reason": "腹中痛为里寒，去黄芩之寒，加芍药缓急止痛",
+        "source": "《伤寒论》第96条"
+      },
+      {
+        "condition": "若胁下痞硬",
+        "add_herbs": [{"herb": "牡蛎", "amount": "12g"}],
+        "remove_herbs": ["大枣"],
+        "reason": "胁下痞硬为痰结，去大枣之壅，加牡蛎软坚散结",
+        "source": "《伤寒论》第96条"
+      },
+      {
+        "condition": "若心下悸，小便不利者",
+        "add_herbs": [{"herb": "茯苓", "amount": "12g"}],
+        "remove_herbs": ["黄芩"],
+        "reason": "心下悸、小便不利为水气内停，去黄芩之寒，加茯苓宁心利水",
+        "source": "《伤寒论》第96条"
+      },
+      {
+        "condition": "若不渴，外有微热者",
+        "add_herbs": [{"herb": "桂枝", "amount": "9g"}],
+        "remove_herbs": ["人参"],
+        "reason": "外有微热为表未解，去人参之壅，加桂枝解表",
+        "source": "《伤寒论》第96条"
+      },
+      {
+        "condition": "若咳者",
+        "add_herbs": [{"herb": "五味子", "amount": "9g"}, {"herb": "干姜", "amount": "6g"}],
+        "remove_herbs": ["人参", "大枣", "生姜"],
+        "reason": "咳为肺寒气逆，去人参、大枣、生姜之壅，加五味子、干姜温肺止咳",
+        "source": "《伤寒论》第96条"
+      }
     ]
   },
   {
@@ -199,6 +324,29 @@
       "风寒感冒",
       "肌肉酸痛",
       "腰椎间盘突出"
+    ],
+    "modifications": [
+      {
+        "condition": "若项背强几几，汗出恶风者",
+        "add_herbs": [],
+        "remove_herbs": ["麻黄"],
+        "reason": "汗出恶风为表虚，去麻黄防止过汗伤津",
+        "source": "《伤寒论》第14条（桂枝加葛根汤）"
+      },
+      {
+        "condition": "若兼喘者",
+        "add_herbs": [{"herb": "杏仁", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "兼喘为肺气不宣，加杏仁降气平喘",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若兼下利者",
+        "add_herbs": [],
+        "remove_herbs": [],
+        "reason": "下利为表邪内迫大肠，葛根汤本身可解表止利",
+        "source": "《伤寒论》第32条"
+      }
     ]
   },
   {
@@ -241,6 +389,29 @@
       "高热",
       "热性病",
       "感染性疾病发热"
+    ],
+    "modifications": [
+      {
+        "condition": "若汗多而渴者",
+        "add_herbs": [{"herb": "人参", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "汗多而渴为气津两伤，加人参益气生津",
+        "source": "《伤寒论》第26条"
+      },
+      {
+        "condition": "若骨节烦疼者",
+        "add_herbs": [{"herb": "桂枝", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "骨节烦疼为表邪未解，加桂枝解表通络",
+        "source": "《伤寒论》第219条"
+      },
+      {
+        "condition": "若神昏谵语者",
+        "add_herbs": [{"herb": "羚羊角", "amount": "3g（冲服）"}, {"herb": "钩藤", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "神昏谵语为热入心包，加羚羊角、钩藤清热息风",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -298,6 +469,29 @@
       "风寒感冒",
       "高热无汗",
       "重症感冒"
+    ],
+    "modifications": [
+      {
+        "condition": "若脉微弱，汗出恶风者",
+        "add_herbs": [],
+        "remove_herbs": ["麻黄", "桂枝", "杏仁", "石膏"],
+        "reason": "脉微弱、汗出恶风为少阴病，不可发汗，大青龙汤为峻剂，不可使用",
+        "source": "《伤寒论》第38条"
+      },
+      {
+        "condition": "若服后汗出过多者",
+        "add_herbs": [{"herb": "附子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "汗出过多为阳随液脱，加附子回阳固表",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若烦躁明显者",
+        "add_herbs": [{"herb": "石膏", "amount": "加至30g"}],
+        "remove_herbs": [],
+        "reason": "烦躁为郁热加重，加重石膏清热除烦",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -359,6 +553,43 @@
       "咳嗽",
       "痰多清稀",
       "外寒内饮"
+    ],
+    "modifications": [
+      {
+        "condition": "若渴者",
+        "add_herbs": [{"herb": "天花粉", "amount": "9g"}],
+        "remove_herbs": ["半夏"],
+        "reason": "渴为津伤，去半夏之燥，加天花粉生津止渴",
+        "source": "《伤寒论》第40条"
+      },
+      {
+        "condition": "若微利者",
+        "add_herbs": [],
+        "remove_herbs": ["麻黄"],
+        "reason": "微利为水饮下趋，去麻黄防止宣散太过",
+        "source": "《伤寒论》第40条"
+      },
+      {
+        "condition": "若噎者",
+        "add_herbs": [{"herb": "附子", "amount": "9g"}],
+        "remove_herbs": ["麻黄"],
+        "reason": "噎为阳虚寒凝，去麻黄加附子温阳散寒",
+        "source": "《伤寒论》第40条"
+      },
+      {
+        "condition": "若小便不利者",
+        "add_herbs": [{"herb": "茯苓", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "小便不利为水气内停，加茯苓利水渗湿",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若喘咳不止者",
+        "add_herbs": [{"herb": "杏仁", "amount": "9g"}, {"herb": "紫苏子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "喘咳不止为肺气上逆，加杏仁、苏子降气平喘",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -754,6 +985,29 @@
       "流行性乙型脑炎",
       "热病伤津",
       "烦渴"
+    ],
+    "modifications": [
+      {
+        "condition": "若骨节烦疼者",
+        "add_herbs": [{"herb": "桂枝", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "骨节烦疼为表邪未解，加桂枝解表通络",
+        "source": "《伤寒论》第219条"
+      },
+      {
+        "condition": "若神昏谵语者",
+        "add_herbs": [{"herb": "羚羊角", "amount": "3g（冲服）"}, {"herb": "钩藤", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "神昏谵语为热入心包，加羚羊角、钩藤清热息风",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若大便秘结者",
+        "add_herbs": [{"herb": "大黄", "amount": "6g（后下）"}, {"herb": "芒硝", "amount": "6g（冲服）"}],
+        "remove_herbs": [],
+        "reason": "大便秘结为热结腑实，加大黄、芒硝通腑泻热",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -792,6 +1046,29 @@
       "实热便秘",
       "腹胀便秘",
       "急性胰腺炎"
+    ],
+    "modifications": [
+      {
+        "condition": "若腹胀明显者",
+        "add_herbs": [{"herb": "厚朴", "amount": "12g"}, {"herb": "枳实", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "腹胀明显为气机阻滞，加厚朴、枳实行气消胀",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若发热明显者",
+        "add_herbs": [{"herb": "黄芩", "amount": "9g"}, {"herb": "栀子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "发热为里热炽盛，加黄芩、栀子清热泻火",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若腹痛剧烈者",
+        "add_herbs": [{"herb": "木香", "amount": "9g"}, {"herb": "延胡索", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "腹痛为热结气滞，加木香、延胡索行气止痛",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -829,6 +1106,29 @@
       "术后腹胀",
       "实热便秘",
       "轻症肠梗阻"
+    ],
+    "modifications": [
+      {
+        "condition": "若腹胀满明显者",
+        "add_herbs": [{"herb": "木香", "amount": "9g"}, {"herb": "槟榔", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "腹胀满为气滞较甚，加木香、槟榔行气消胀",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若热结重者",
+        "add_herbs": [{"herb": "芒硝", "amount": "6g（冲服）"}],
+        "remove_herbs": [],
+        "reason": "热结重为腑实较甚，加芒硝软坚泻热",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若恶心呕吐者",
+        "add_herbs": [{"herb": "半夏", "amount": "9g"}, {"herb": "生姜", "amount": "6g"}],
+        "remove_herbs": [],
+        "reason": "恶心呕吐为胃气上逆，加半夏、生姜和胃止呕",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -872,6 +1172,36 @@
       "重症便秘",
       "急腹症",
       "实热内结"
+    ],
+    "modifications": [
+      {
+        "condition": "若阴伤明显者",
+        "add_herbs": [{"herb": "生地", "amount": "15g"}, {"herb": "玄参", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "阴伤为热盛伤津，加生地、玄参滋阴增液",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若气阴两伤者",
+        "add_herbs": [{"herb": "人参", "amount": "9g"}, {"herb": "麦冬", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "气阴两伤为热盛耗气，加人参、麦冬益气养阴",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若瘀血明显者",
+        "add_herbs": [{"herb": "桃仁", "amount": "9g"}, {"herb": "赤芍", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "瘀血为热结血瘀，加桃仁、赤芍活血化瘀",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若神昏谵语者",
+        "add_herbs": [{"herb": "安宫牛黄丸", "amount": "1丸（化开鼻饲）"}],
+        "remove_herbs": [],
+        "reason": "神昏谵语为热陷心包，加安宫牛黄丸清心开窍",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -919,6 +1249,29 @@
       "血瘀证",
       "月经不调",
       "跌打损伤"
+    ],
+    "modifications": [
+      {
+        "condition": "若瘀血重者",
+        "add_herbs": [{"herb": "丹参", "amount": "15g"}, {"herb": "赤芍", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "瘀血重为瘀结甚，加丹参、赤芍活血化瘀",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若疼痛剧烈者",
+        "add_herbs": [{"herb": "乳香", "amount": "6g"}, {"herb": "没药", "amount": "6g"}],
+        "remove_herbs": [],
+        "reason": "疼痛为瘀阻不通，加乳香、没药活血行气止痛",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若经闭严重者",
+        "add_herbs": [{"herb": "当归", "amount": "12g"}, {"herb": "川芎", "amount": "9g"}, {"herb": "红花", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "经闭为瘀阻冲任，加当归、川芎、红花养血活血通经",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1049,6 +1402,29 @@
       "高脂血症",
       "脂肪肝",
       "痰饮"
+    ],
+    "modifications": [
+      {
+        "condition": "若水肿明显者",
+        "add_herbs": [{"herb": "泽泻", "amount": "加至15g"}, {"herb": "茯苓", "amount": "加至12g"}],
+        "remove_herbs": [],
+        "reason": "水肿为水湿内停，加重泽泻、茯苓利水消肿",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若口渴甚者",
+        "add_herbs": [{"herb": "天花粉", "amount": "12g"}, {"herb": "芦根", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "口渴为津液不布，加天花粉、芦根生津止渴",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若小便短赤者",
+        "add_herbs": [{"herb": "车前子", "amount": "12g"}, {"herb": "滑石", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "小便短赤为湿热下注，加车前子、滑石清热利湿",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1129,6 +1505,29 @@
       "血尿",
       "泌尿系结石",
       "慢性肾盂肾炎"
+    ],
+    "modifications": [
+      {
+        "condition": "若血尿明显者",
+        "add_herbs": [{"herb": "小蓟", "amount": "15g"}, {"herb": "白茅根", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "血尿为热伤血络，加小蓟、白茅根凉血止血",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若尿痛明显者",
+        "add_herbs": [{"herb": "瞿麦", "amount": "12g"}, {"herb": "萹蓄", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "尿痛为湿热下注，加瞿麦、萹蓄清热通淋",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若腰痛明显者",
+        "add_herbs": [{"herb": "杜仲", "amount": "12g"}, {"herb": "续断", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "腰痛为肾虚络伤，加杜仲、续断补肾强腰",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1177,6 +1576,36 @@
       "慢性肾衰竭",
       "心源性水肿",
       "肾阳虚"
+    ],
+    "modifications": [
+      {
+        "condition": "若咳者",
+        "add_herbs": [{"herb": "五味子", "amount": "9g"}, {"herb": "细辛", "amount": "3g"}, {"herb": "干姜", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "咳为水气射肺，加五味子敛肺止咳，细辛、干姜温肺化饮",
+        "source": "《伤寒论》第316条"
+      },
+      {
+        "condition": "若小便利者",
+        "add_herbs": [],
+        "remove_herbs": ["茯苓"],
+        "reason": "小便利为津伤，去茯苓之渗利",
+        "source": "《伤寒论》第316条"
+      },
+      {
+        "condition": "若下利者",
+        "add_herbs": [{"herb": "干姜", "amount": "9g"}],
+        "remove_herbs": ["芍药"],
+        "reason": "下利为里寒甚，去芍药之阴寒，加干姜温中祛寒",
+        "source": "《伤寒论》第316条"
+      },
+      {
+        "condition": "若呕者",
+        "add_herbs": [{"herb": "附子", "amount": "加至15g"}],
+        "remove_herbs": ["茯苓"],
+        "reason": "呕为水气上逆，去茯苓，加重附子以温肾化饮",
+        "source": "《伤寒论》真武汤加减参考"
+      }
     ]
   },
   {
@@ -1426,6 +1855,29 @@
       "心力衰竭",
       "心房颤动",
       "早搏"
+    ],
+    "modifications": [
+      {
+        "condition": "若心悸严重者",
+        "add_herbs": [{"herb": "龙骨", "amount": "15g"}, {"herb": "牡蛎", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "心悸严重为心神不宁，加龙骨、牡蛎镇惊安神",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若失眠多梦者",
+        "add_herbs": [{"herb": "酸枣仁", "amount": "15g"}, {"herb": "柏子仁", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "失眠多梦为心血不足，加酸枣仁、柏子仁养心安神",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若胸闷气短者",
+        "add_herbs": [{"herb": "丹参", "amount": "15g"}, {"herb": "檀香", "amount": "6g"}],
+        "remove_herbs": [],
+        "reason": "胸闷气短为气滞血瘀，加丹参、檀香行气活血",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1482,6 +1934,36 @@
       "肝炎",
       "脂肪肝",
       "肥胖症"
+    ],
+    "modifications": [
+      {
+        "condition": "若心中痞硬，呕吐下利者",
+        "add_herbs": [{"herb": "黄连", "amount": "6g"}],
+        "remove_herbs": [],
+        "reason": "心中痞硬、呕吐下利为郁热加重，加黄连清热燥湿",
+        "source": "《伤寒论》第165条"
+      },
+      {
+        "condition": "若腹痛剧烈者",
+        "add_herbs": [{"herb": "木香", "amount": "6g"}, {"herb": "延胡索", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "腹痛剧烈为气滞血瘀，加木香、延胡索行气止痛",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若便秘严重者",
+        "add_herbs": [{"herb": "大黄", "amount": "加至12g"}],
+        "remove_herbs": [],
+        "reason": "便秘严重为腑气不通，加大黄通腑泻热",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若黄疸明显者",
+        "add_herbs": [{"herb": "茵陈", "amount": "15g"}, {"herb": "金钱草", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "黄疸为湿热郁结，加茵陈、金钱草利湿退黄",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1538,6 +2020,29 @@
       "慢性肝炎",
       "胃溃疡",
       "胰腺炎"
+    ],
+    "modifications": [
+      {
+        "condition": "若汗多恶风明显者",
+        "add_herbs": [{"herb": "黄芪", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "汗多恶风为表虚不固，加黄芪益气固表",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若呕吐明显者",
+        "add_herbs": [{"herb": "竹茹", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "呕吐为胃气上逆，加竹茹和胃止呕",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若胸胁满痛明显者",
+        "add_herbs": [{"herb": "香附", "amount": "9g"}, {"herb": "川芎", "amount": "6g"}],
+        "remove_herbs": [],
+        "reason": "胸胁满痛为气滞明显，加香附、川芎行气止痛",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1611,6 +2116,43 @@
       "心悸",
       "神经衰弱",
       "精神障碍"
+    ],
+    "modifications": [
+      {
+        "condition": "若便秘严重者",
+        "add_herbs": [{"herb": "大黄", "amount": "加至12g"}],
+        "remove_herbs": [],
+        "reason": "便秘严重为腑气不通，加大黄通腑泻热",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若失眠严重者",
+        "add_herbs": [{"herb": "酸枣仁", "amount": "15g"}, {"herb": "夜交藤", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "失眠严重为心神不宁，加酸枣仁、夜交藤养心安神",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若心悸明显者",
+        "add_herbs": [{"herb": "丹参", "amount": "12g"}, {"herb": "麦冬", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "心悸明显为心神失养，加丹参、麦冬养心宁神",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若烦躁明显者",
+        "add_herbs": [{"herb": "栀子", "amount": "9g"}, {"herb": "淡豆豉", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "烦躁为郁热扰心，加栀子、淡豆豉清心除烦",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若惊惕不安者",
+        "add_herbs": [{"herb": "朱砂", "amount": "0.3g（冲服）"}],
+        "remove_herbs": [],
+        "reason": "惊惕不安为心神浮越，加朱砂镇惊安神",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1666,6 +2208,36 @@
       "胰腺炎",
       "胃溃疡",
       "寒热错杂"
+    ],
+    "modifications": [
+      {
+        "condition": "若口渴明显者",
+        "add_herbs": [{"herb": "天花粉", "amount": "加至15g"}],
+        "remove_herbs": [],
+        "reason": "口渴为津液不足，加天花粉生津止渴",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若腹泻清稀者",
+        "add_herbs": [{"herb": "白术", "amount": "12g"}, {"herb": "茯苓", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "腹泻清稀为脾虚湿盛，加白术、茯苓健脾利湿",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若胁痛明显者",
+        "add_herbs": [{"herb": "香附", "amount": "9g"}, {"herb": "川楝子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "胁痛为肝气郁结，加香附、川楝子疏肝止痛",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若心下痞硬明显者",
+        "add_herbs": [{"herb": "枳实", "amount": "9g"}, {"herb": "白术", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "心下痞硬为水饮内停，加枳实、白术行气化饮",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1721,6 +2293,36 @@
       "反流性食管炎",
       "功能性消化不良",
       "幽门螺杆菌感染"
+    ],
+    "modifications": [
+      {
+        "condition": "若呕吐明显者",
+        "add_herbs": [{"herb": "生姜", "amount": "9g"}, {"herb": "竹茹", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "呕吐为胃气上逆，加生姜、竹茹和胃止呕",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若腹胀明显者",
+        "add_herbs": [{"herb": "厚朴", "amount": "9g"}, {"herb": "枳实", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "腹胀为气机阻滞，加厚朴、枳实行气消胀",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若口干明显者",
+        "add_herbs": [{"herb": "天花粉", "amount": "12g"}, {"herb": "芦根", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "口干为津伤，加天花粉、芦根生津止渴",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若疼痛明显者",
+        "add_herbs": [{"herb": "延胡索", "amount": "9g"}, {"herb": "川楝子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "疼痛为气滞血瘀，加延胡索、川楝子行气止痛",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1775,6 +2377,29 @@
       "嗳气",
       "胃扩张",
       "幽门不全梗阻"
+    ],
+    "modifications": [
+      {
+        "condition": "若呕吐严重者",
+        "add_herbs": [{"herb": "竹茹", "amount": "9g"}, {"herb": "枇杷叶", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "呕吐严重为胃气上逆，加竹茹、枇杷叶和胃止呕",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若胃寒明显者",
+        "add_herbs": [{"herb": "干姜", "amount": "加至12g"}],
+        "remove_herbs": [],
+        "reason": "胃寒为寒邪较重，加重干姜温中散寒",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若胃热明显者",
+        "add_herbs": [{"herb": "黄连", "amount": "加至12g"}, {"herb": "黄芩", "amount": "加至12g"}],
+        "remove_herbs": [],
+        "reason": "胃热为热邪较重，加重黄连、黄芩清热燥湿",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1829,6 +2454,29 @@
       "口疮",
       "复发性口腔溃疡",
       "克罗恩病"
+    ],
+    "modifications": [
+      {
+        "condition": "若口腔溃疡严重者",
+        "add_herbs": [{"herb": "生地", "amount": "15g"}, {"herb": "丹皮", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "口腔溃疡为心胃火盛，加生地、丹皮清热凉血",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若腹泻严重者",
+        "add_herbs": [{"herb": "白术", "amount": "12g"}, {"herb": "茯苓", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "腹泻为脾虚湿盛，加白术、茯苓健脾利湿",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若腹痛明显者",
+        "add_herbs": [{"herb": "白芍", "amount": "15g"}, {"herb": "甘草", "amount": "加至15g"}],
+        "remove_herbs": [],
+        "reason": "腹痛为脾虚肝旺，加白芍、甘草缓急止痛",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1883,6 +2531,29 @@
       "呃逆",
       "反流性食管炎",
       "幽门痉挛"
+    ],
+    "modifications": [
+      {
+        "condition": "若呕吐严重者",
+        "add_herbs": [{"herb": "竹茹", "amount": "9g"}, {"herb": "枇杷叶", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "呕吐严重为胃气上逆，加竹茹、枇杷叶和胃止呕",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若嗳气频作者",
+        "add_herbs": [{"herb": "丁香", "amount": "6g"}, {"herb": "柿蒂", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "嗳气频作为胃气上逆，加丁香、柿蒂降逆止嗳",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若胃寒明显者",
+        "add_herbs": [{"herb": "吴茱萸", "amount": "6g"}, {"herb": "干姜", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "胃寒为寒邪犯胃，加吴茱萸、干姜温中散寒",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -1936,6 +2607,29 @@
       "呕吐",
       "食物中毒",
       "急性腹泻"
+    ],
+    "modifications": [
+      {
+        "condition": "若呕吐严重者",
+        "add_herbs": [{"herb": "竹茹", "amount": "9g"}, {"herb": "生姜", "amount": "加至12g"}],
+        "remove_herbs": [],
+        "reason": "呕吐严重为胃气上逆，加竹茹、生姜和胃止呕",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若腹痛明显者",
+        "add_herbs": [{"herb": "白芍", "amount": "15g"}, {"herb": "甘草", "amount": "加至9g"}],
+        "remove_herbs": [],
+        "reason": "腹痛为寒邪犯胃，加白芍、甘草缓急止痛",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若里热明显者",
+        "add_herbs": [{"herb": "黄芩", "amount": "9g"}, {"herb": "葛根", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "里热为热邪内盛，加黄芩、葛根清热解表",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -2436,6 +3130,57 @@
       "脾胃虚寒",
       "慢性肠炎",
       "虚寒性腹痛"
+    ],
+    "modifications": [
+      {
+        "condition": "若脐上筑者",
+        "add_herbs": [{"herb": "桂枝", "amount": "12g"}],
+        "remove_herbs": ["白术"],
+        "reason": "脐上筑为肾气动，去术之壅，加桂枝平冲降逆",
+        "source": "《伤寒论》第386条（理中丸加减）"
+      },
+      {
+        "condition": "若吐多者",
+        "add_herbs": [{"herb": "生姜", "amount": "9g"}],
+        "remove_herbs": ["白术"],
+        "reason": "吐多为胃气上逆，去术之壅，加生姜和胃止呕",
+        "source": "《伤寒论》第386条（理中丸加减）"
+      },
+      {
+        "condition": "若下多者",
+        "add_herbs": [{"herb": "白术", "amount": "加至15g"}],
+        "remove_herbs": [],
+        "reason": "下多为水湿下注，还用白术健脾燥湿",
+        "source": "《伤寒论》第386条（理中丸加减）"
+      },
+      {
+        "condition": "若悸者",
+        "add_herbs": [{"herb": "茯苓", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "悸为水气凌心，加茯苓宁心利水",
+        "source": "《伤寒论》第386条（理中丸加减）"
+      },
+      {
+        "condition": "若渴欲得水者",
+        "add_herbs": [{"herb": "白术", "amount": "加至15g"}],
+        "remove_herbs": [],
+        "reason": "渴为津液不布，加白术健脾化湿以布津液",
+        "source": "《伤寒论》第386条（理中丸加减）"
+      },
+      {
+        "condition": "若腹中痛者",
+        "add_herbs": [{"herb": "人参", "amount": "加至12g"}],
+        "remove_herbs": [],
+        "reason": "腹痛为中虚，加人参补中益气",
+        "source": "《伤寒论》第386条（理中丸加减）"
+      },
+      {
+        "condition": "若寒者",
+        "add_herbs": [{"herb": "干姜", "amount": "加至15g"}],
+        "remove_herbs": [],
+        "reason": "寒为中焦虚寒甚，加干姜温中散寒",
+        "source": "《伤寒论》第386条（理中丸加减）"
+      }
     ]
   },
   {
@@ -2475,6 +3220,29 @@
       "危重症",
       "亡阳证",
       "低血压"
+    ],
+    "modifications": [
+      {
+        "condition": "若脉微欲绝者",
+        "add_herbs": [{"herb": "人参", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "脉微欲绝为阳气将脱，加人参益气固脱",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若大汗不止者",
+        "add_herbs": [{"herb": "龙骨", "amount": "15g"}, {"herb": "牡蛎", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "大汗不止为阳随液脱，加龙骨、牡蛎固涩止汗",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若呕吐清水者",
+        "add_herbs": [{"herb": "半夏", "amount": "9g"}, {"herb": "生姜", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "呕吐清水为胃寒上逆，加半夏、生姜温胃止呕",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -2512,6 +3280,36 @@
       "四肢厥冷",
       "重症感染",
       "多器官功能衰竭"
+    ],
+    "modifications": [
+      {
+        "condition": "若面色赤者",
+        "add_herbs": [{"herb": "葱白", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "面色赤为阴盛格阳，加葱白通阳破阴",
+        "source": "《伤寒论》第317条"
+      },
+      {
+        "condition": "若腹痛者",
+        "add_herbs": [{"herb": "白芍", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "腹痛为寒凝气滞，加白芍缓急止痛",
+        "source": "《伤寒论》第317条"
+      },
+      {
+        "condition": "若干呕者",
+        "add_herbs": [{"herb": "生姜", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "干呕为寒邪犯胃，加生姜温胃止呕",
+        "source": "《伤寒论》第317条"
+      },
+      {
+        "condition": "若咽痛者",
+        "add_herbs": [{"herb": "桔梗", "amount": "6g"}],
+        "remove_herbs": [],
+        "reason": "咽痛为寒邪上犯，加桔梗利咽止痛",
+        "source": "《伤寒论》第317条"
+      }
     ]
   },
   {
@@ -2590,6 +3388,29 @@
       "脉微欲绝",
       "心源性休克",
       "血管性晕厥"
+    ],
+    "modifications": [
+      {
+        "condition": "若面色赤者",
+        "add_herbs": [{"herb": "猪胆汁", "amount": "半合"}],
+        "remove_herbs": [],
+        "reason": "面色赤为阴盛格阳，加猪胆汁反佐以引阳入阴",
+        "source": "《伤寒论》第315条"
+      },
+      {
+        "condition": "若下利清谷者",
+        "add_herbs": [{"herb": "白术", "amount": "12g"}, {"herb": "茯苓", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "下利清谷为脾阳虚衰，加白术、茯苓健脾利湿",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若呕吐清水者",
+        "add_herbs": [{"herb": "半夏", "amount": "9g"}, {"herb": "生姜", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "呕吐清水为胃寒上逆，加半夏、生姜温胃止呕",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -2799,6 +3620,29 @@
       "四肢厥冷",
       "末梢循环障碍",
       "血管炎"
+    ],
+    "modifications": [
+      {
+        "condition": "若久寒不温者",
+        "add_herbs": [{"herb": "吴茱萸", "amount": "9g"}, {"herb": "生姜", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "久寒不温为寒邪深重，加吴茱萸、生姜温中散寒",
+        "source": "《伤寒论》第352条"
+      },
+      {
+        "condition": "若腹痛明显者",
+        "add_herbs": [{"herb": "延胡索", "amount": "9g"}, {"herb": "香附", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "腹痛为寒凝气滞，加延胡索、香附行气止痛",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若痛经明显者",
+        "add_herbs": [{"herb": "艾叶", "amount": "9g"}, {"herb": "香附", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "痛经为寒凝血瘀，加艾叶、香附温经止痛",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -2923,6 +3767,29 @@
       "呕吐",
       "胆石症",
       "肠道寄生虫"
+    ],
+    "modifications": [
+      {
+        "condition": "若腹痛剧烈者",
+        "add_herbs": [{"herb": "川楝子", "amount": "9g"}, {"herb": "延胡索", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "腹痛剧烈为虫积气滞，加川楝子、延胡索行气止痛",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若呕吐清水者",
+        "add_herbs": [{"herb": "半夏", "amount": "9g"}, {"herb": "生姜", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "呕吐清水为胃寒上逆，加半夏、生姜温胃止呕",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若发热明显者",
+        "add_herbs": [{"herb": "黄芩", "amount": "9g"}, {"herb": "栀子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "发热明显为热邪内盛，加黄芩、栀子清热泻火",
+        "source": "后世临床经验"
+      }
     ]
   },
   {
@@ -3092,6 +3959,43 @@
       "慢性肝炎",
       "胆石症",
       "痛经"
+    ],
+    "modifications": [
+      {
+        "condition": "若咳者",
+        "add_herbs": [{"herb": "五味子", "amount": "4.5g"}, {"herb": "干姜", "amount": "4.5g"}],
+        "remove_herbs": [],
+        "reason": "咳为肺气上逆，加五味子敛肺止咳，干姜温肺化饮",
+        "source": "《伤寒论》第318条"
+      },
+      {
+        "condition": "若悸者",
+        "add_herbs": [{"herb": "桂枝", "amount": "4.5g"}],
+        "remove_herbs": [],
+        "reason": "悸为水气凌心，加桂枝温通心阳、平冲定悸",
+        "source": "《伤寒论》第318条"
+      },
+      {
+        "condition": "若小便不利者",
+        "add_herbs": [{"herb": "茯苓", "amount": "4.5g"}],
+        "remove_herbs": [],
+        "reason": "小便不利为水气内停，加茯苓利水渗湿",
+        "source": "《伤寒论》第318条"
+      },
+      {
+        "condition": "若腹中痛者",
+        "add_herbs": [{"herb": "附子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "腹痛为阳虚寒凝，加附子温阳散寒止痛",
+        "source": "《伤寒论》第318条"
+      },
+      {
+        "condition": "若泄利下重者",
+        "add_herbs": [{"herb": "薤白", "amount": "12g"}],
+        "remove_herbs": [],
+        "reason": "泄利下重为气滞下焦，加薤白通阳行气、导滞止泻",
+        "source": "《伤寒论》第318条"
+      }
     ]
   },
   {
@@ -4214,6 +5118,43 @@
       "发热",
       "肺部感染",
       "支气管肺炎"
+    ],
+    "modifications": [
+      {
+        "condition": "若汗出而喘，无大热者",
+        "add_herbs": [],
+        "remove_herbs": [],
+        "reason": "此为麻杏石甘汤正证，热在肺中，清热平喘即可",
+        "source": "《伤寒论》第63条"
+      },
+      {
+        "condition": "若痰黄稠量多者",
+        "add_herbs": [{"herb": "鱼腥草", "amount": "15g"}, {"herb": "黄芩", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "痰黄稠为肺热壅盛，加鱼腥草、黄芩清热化痰",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若口渴甚者",
+        "add_herbs": [{"herb": "天花粉", "amount": "12g"}, {"herb": "芦根", "amount": "15g"}],
+        "remove_herbs": [],
+        "reason": "口渴甚为热伤津液，加天花粉、芦根生津止渴",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若喘咳剧烈者",
+        "add_herbs": [{"herb": "地龙", "amount": "9g"}, {"herb": "苏子", "amount": "9g"}],
+        "remove_herbs": [],
+        "reason": "喘咳剧烈为肺气上逆甚，加地龙、苏子降气平喘",
+        "source": "后世临床经验"
+      },
+      {
+        "condition": "若恶寒发热明显者",
+        "add_herbs": [{"herb": "桂枝", "amount": "6g"}, {"herb": "生姜", "amount": "6g"}],
+        "remove_herbs": [],
+        "reason": "恶寒发热为表邪未解，加桂枝、生姜解表散邪",
+        "source": "后世临床经验"
+      }
     ]
   },
   {

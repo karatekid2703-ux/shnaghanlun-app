@@ -11,6 +11,54 @@ function App() {
   const [meridian, setMeridian] = useState('六经') // 六经筛选
   const [modernDiseaseTags, setModernDiseaseTags] = useState([]) // 动态生成的现代病标签
   const [showPrescriptionModal, setShowPrescriptionModal] = useState(false) // 抓药单弹窗
+  const [showDisclaimer, setShowDisclaimer] = useState(true) // 免责声明弹窗
+
+  const toxicHerbs = ["附子", "半夏", "细辛", "甘遂", "大戟", "芫花", "乌头", "天南星", "巴豆", "商陆", "牵牛子"]
+  const specialHerbs = ["附子", "乌头", "麻黄", "石膏", "大黄", "芒硝"]
+
+  // 智能加减建议匹配逻辑
+  const getSmartModifications = (formula, userSymptoms) => {
+    if (!formula?.modifications || !userSymptoms?.length) return []
+    
+    const matched = []
+    const symptoms = userSymptoms.map(s => s.toLowerCase())
+    
+    formula.modifications.forEach(mod => {
+      const condition = mod.condition.toLowerCase()
+      // 检查用户症状是否匹配加减法的条件
+      const isMatch = symptoms.some(symptom => 
+        condition.includes(symptom) || 
+        symptom.includes(condition.replace(/若|者/g, ''))
+      )
+      
+      if (isMatch) {
+        matched.push({
+          ...mod,
+          matchedSymptoms: symptoms.filter(s => condition.includes(s) || condition.replace(/若|者/g, '').includes(s))
+        })
+      }
+    })
+    
+    return matched
+  }
+
+  // 格式化加减建议显示
+  const formatModificationText = (mod) => {
+    const addText = mod.add_herbs?.map(h => `加${h.herb} ${h.amount}`).join('、') || ''
+    const removeText = mod.remove_herbs?.map(h => `去${h}`).join('、') || ''
+    
+    if (addText && removeText) return `${removeText}，${addText}`
+    if (addText) return addText
+    if (removeText) return removeText
+    return '无加减'
+  }
+
+  useEffect(() => {
+    const hasAccepted = localStorage.getItem('shanghan_disclaimer_accepted')
+    if (hasAccepted) {
+      setShowDisclaimer(false)
+    }
+  }, [])
 
   const SYMPTOM_TAGS = [
     '发热',
@@ -234,6 +282,68 @@ function App() {
   }
 
   return (
+    <>
+      {showDisclaimer && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0,0,0,0.7)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 9999
+        }}>
+          <div style={{
+            background: '#fff',
+            borderRadius: 12,
+            padding: 28,
+            maxWidth: 420,
+            width: '90%',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
+          }}>
+            <h2 style={{
+              margin: '0 0 16px 0',
+              fontSize: 20,
+              color: '#B71C1C',
+              textAlign: 'center',
+              fontFamily: '"Noto Serif SC", serif'
+            }}>
+              ⚠️ 重要免责声明
+            </h2>
+            <div style={{
+              fontSize: 14,
+              lineHeight: 1.8,
+              color: '#333',
+              marginBottom: 20
+            }}>
+              本 APP 所有数据源自《伤寒论》及公开文献，仅供中医学习与学术研究参考，<strong style={{ color: '#B71C1C' }}>绝不能替代专业医生的诊断与治疗</strong>。方剂中的药物剂量因人而异，且部分药物具有毒性。<strong style={{ color: '#B71C1C' }}>请勿自行抓药服用，务必在执业中医师指导下使用！</strong>
+            </div>
+            <button
+              onClick={() => {
+                localStorage.setItem('shanghan_disclaimer_accepted', 'true')
+                setShowDisclaimer(false)
+              }}
+              style={{
+                width: '100%',
+                padding: '14px 20px',
+                background: '#364F6B',
+                color: '#fff',
+                border: 'none',
+                borderRadius: 8,
+                fontSize: 15,
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              我已了解，仅做学习参考
+            </button>
+          </div>
+        </div>
+      )}
+
     <div className="app-container">
       <h1 className="app-title">伤寒论智能辨证</h1>
 
@@ -411,14 +521,163 @@ function App() {
               
               <div className="section-title">组成</div>
               <div className="ingredients-list">
-                {(selected.ingredients || []).map((it, i) => (
-                  <div key={i} className="ingredient-item">
-                    <div className="ingredient-name">{it.herb}</div>
-                    <div className="ingredient-amount">{it.amount}</div>
-                  </div>
-                ))}
+                {(selected.ingredients || []).map((it, i) => {
+                  const isToxic = toxicHerbs.includes(it.herb)
+                  const isSpecial = specialHerbs.includes(it.herb)
+                  return (
+                    <div 
+                      key={i} 
+                      className="ingredient-item"
+                      style={isToxic ? { 
+                        borderLeft: '3px solid #B71C1C', 
+                        background: '#FFEBEE',
+                        paddingLeft: 8
+                      } : {}}
+                    >
+                      <div className="ingredient-name">
+                        {it.herb}
+                        {isToxic && <span style={{ 
+                          color: '#B71C1C', 
+                          fontSize: 11, 
+                          marginLeft: 6,
+                          fontWeight: 600
+                        }}>⚠️ 有小毒</span>}
+                        {isSpecial && !isToxic && <span style={{ 
+                          color: '#1565C0', 
+                          fontSize: 11, 
+                          marginLeft: 6 
+                        }}>ℹ️ 需特殊煎煮</span>}
+                      </div>
+                      <div className="ingredient-amount">{it.amount}</div>
+                    </div>
+                  )
+                })}
               </div>
+
+              {(() => {
+                const formulaToxicHerbs = (selected.ingredients || [])
+                  .map(it => it.herb)
+                  .filter(h => toxicHerbs.includes(h))
+                if (formulaToxicHerbs.length > 0) {
+                  return (
+                    <div style={{
+                      marginTop: 16,
+                      padding: 14,
+                      background: '#FFEBEE',
+                      border: '1px solid #EF9A9A',
+                      borderRadius: 8
+                    }}>
+                      <div style={{
+                        fontSize: 13,
+                        fontWeight: 600,
+                        color: '#B71C1C',
+                        marginBottom: 6
+                      }}>
+                        ⚠️ 安全警示
+                      </div>
+                      <div style={{
+                        fontSize: 13,
+                        color: '#B71C1C',
+                        lineHeight: 1.6
+                      }}>
+                        本方含有 <strong>{formulaToxicHerbs.join('、')}</strong> 等有毒/特殊药物，<strong>必须严格遵医嘱炮制和煎煮</strong>，切勿自行盲目使用！
+                      </div>
+                    </div>
+                  )
+                }
+                return null
+              })()}
               
+              {/* 智能加减建议 */}
+              {(() => {
+                const smartMods = getSmartModifications(selected, selectedSymptoms)
+                
+                if (smartMods.length === 0) {
+                  return (
+                    <div style={{ marginTop: 20 }}>
+                      <div className="section-title" style={{ 
+                        color: '#666', 
+                        fontWeight: 500,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8
+                      }}>
+                        💡 智能加减建议
+                      </div>
+                      <div style={{
+                        marginTop: 12,
+                        padding: '12px 16px',
+                        background: '#F5F5F5',
+                        borderLeft: '4px solid #999',
+                        borderRadius: 6,
+                        color: '#666',
+                        fontSize: 14
+                      }}>
+                        当前症状暂无经典加减建议，建议使用原方。
+                      </div>
+                    </div>
+                  )
+                }
+                
+                return (
+                  <div style={{ marginTop: 20 }}>
+                    <div className="section-title" style={{ 
+                      color: '#2E7D32', 
+                      fontWeight: 600,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8
+                    }}>
+                      💡 智能加减建议
+                    </div>
+                    <div style={{ marginTop: 12 }}>
+                      {smartMods.map((mod, idx) => (
+                        <div key={idx} style={{
+                          background: '#F1F8E9',
+                          borderLeft: '4px solid #4CAF50',
+                          padding: '12px 16px',
+                          marginBottom: 8,
+                          borderRadius: 6,
+                          boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+                        }}>
+                          <div style={{
+                            fontWeight: 600,
+                            color: '#2E7D32',
+                            marginBottom: 4,
+                            fontSize: 14
+                          }}>
+                            若见【{mod.matchedSymptoms.join('、')}】
+                          </div>
+                          <div style={{
+                            fontWeight: 600,
+                            color: '#1976D2',
+                            marginBottom: 6,
+                            fontSize: 15
+                          }}>
+                            建议：{formatModificationText(mod)}
+                          </div>
+                          <div style={{
+                            fontStyle: 'italic',
+                            color: '#666',
+                            fontSize: 13,
+                            marginBottom: 2
+                          }}>
+                            理由：{mod.reason}
+                          </div>
+                          <div style={{
+                            fontSize: 11,
+                            color: '#888',
+                            fontStyle: 'italic'
+                          }}>
+                            来源：{mod.source}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )
+              })()}
+
               <div className="section-title">煎服法</div>
               <div className="decoction-method">{selected.decoction_method}</div>
               
@@ -561,6 +820,7 @@ function App() {
         </div>
       )}
     </div>
+    </>
   )
 }
 
