@@ -223,20 +223,20 @@ function App() {
   const scoreLabel = (score) => (score > 0 ? `匹配度：${score} 分` : '')
   const MERIDIANS = ['六经', '太阳病', '阳明病', '少阳病', '太阴病', '少阴病', '厥阴病']
   const MERIDIAN_COLORS = {
-    '六经': '#f5f5f5',
-    太阳病: '#E3F2FD',
+    '六经': '#FAF8F5',
+    太阳病: '#E0F2F1',
     阳明病: '#FFEBEE',
-    少阳病: '#E8F5E9',
+    少阳病: '#F1F8E9',
     太阴病: '#FFF8E1',
     少阴病: '#F3E5F5',
     厥阴病: '#FFF3E0'
   }
 
   return (
-    <div style={{ maxWidth: 920, margin: '0 auto', padding: '24px' }}>
-      <h1 style={{ marginBottom: 16 }}>伤寒论智能辨证</h1>
+    <div className="app-container">
+      <h1 className="app-title">伤寒论智能辨证</h1>
 
-      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+      <div className="search-container">
         <input
           type="text"
           value={query}
@@ -245,17 +245,12 @@ function App() {
             if (e.key === 'Enter') handleSearch()
           }}
           placeholder="请输入您的症状（如：发热、无汗、头痛...）"
-          style={{
-            flex: 1,
-            padding: '8px 10px',
-            border: '1px solid #ccc',
-            borderRadius: 6
-          }}
+          className="search-input"
         />
-        <button onClick={handleSearch} style={{ padding: '8px 12px' }}>
+        <button onClick={handleSearch} className="search-button">
           开始辨证
         </button>
-        <button onClick={handleReset} style={{ padding: '8px 12px' }}>
+        <button onClick={handleReset} className="reset-button">
           重置
         </button>
       </div>
@@ -296,16 +291,9 @@ function App() {
         </div>
       )}
 
-      <div style={{ display: 'flex', gap: 8, margin: '8px 0 16px' }}>
+      <div className="meridian-section">
         {MERIDIANS.map((m) => {
-          const selectedStyle =
-            meridian === m
-              ? {
-                  border: '2px solid #1677ff',
-                  background: MERIDIAN_COLORS[m],
-                  fontWeight: 600
-                }
-              : { border: '1px solid #d9d9d9', background: MERIDIAN_COLORS[m] }
+          const isSelected = meridian === m
           return (
             <button
               key={m}
@@ -315,11 +303,10 @@ function App() {
                 const tokens = parseQuery(query)
                 applySearch(tokens, m)
               }}
+              className={`meridian-button ${isSelected ? 'selected' : ''}`}
               style={{
-                padding: '6px 12px',
-                borderRadius: 16,
-                cursor: 'pointer',
-                ...selectedStyle
+                background: MERIDIAN_COLORS[m],
+                borderColor: isSelected ? '#364F6B' : '#D4C5B0'
               }}
               title={`筛选：${m}`}
             >
@@ -329,18 +316,17 @@ function App() {
         })}
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
+      <div className="tag-section">
+        <span className="tag-label">当前症状：</span>
         {SYMPTOM_TAGS.map((tag) => (
           <button
             key={tag}
             onClick={() => toggleTag(tag)}
+            className="tag-button"
             style={{
-              padding: '6px 10px',
-              borderRadius: 16,
-              border: '1px solid ' + (tagActive(tag) ? '#1677ff' : '#d9d9d9'),
-              background: tagActive(tag) ? '#e6f4ff' : '#fff',
-              color: '#333',
-              cursor: 'pointer'
+              borderColor: tagActive(tag) ? '#364F6B' : '#D4C5B0',
+              background: tagActive(tag) ? '#E8F4F8' : '#FFFFFF',
+              color: tagActive(tag) ? '#364F6B' : '#2C2C2C'
             }}
             title={tagActive(tag) ? '再次点击移除该症状' : '点击添加该症状'}
           >
@@ -349,19 +335,17 @@ function App() {
         ))}
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
-        <span style={{ fontSize: 12, color: '#888', marginRight: 8, alignSelf: 'center' }}>🏥 现代病：</span>
+      <div className="tag-section">
+        <span className="tag-label">🏥 现代病：</span>
         {modernDiseaseTags.map((tag) => (
           <button
             key={tag}
             onClick={() => toggleTag(tag)}
+            className="tag-button"
             style={{
-              padding: '6px 10px',
-              borderRadius: 16,
-              border: '1px solid ' + (tagActive(tag) ? '#52c41a' : '#d9d9d9'),
-              background: tagActive(tag) ? '#f6ffed' : '#fff',
-              color: '#333',
-              cursor: 'pointer',
+              borderColor: tagActive(tag) ? '#52c41a' : '#D4C5B0',
+              background: tagActive(tag) ? '#F6FFED' : '#FFFFFF',
+              color: tagActive(tag) ? '#389E0D' : '#2C2C2C',
               fontSize: 13
             }}
             title={tagActive(tag) ? '再次点击移除该病名' : '点击添加该病名'}
@@ -372,96 +356,75 @@ function App() {
       </div>
 
       {notice && (
-        <div
-          style={{
-            marginBottom: 12,
-            padding: '8px 10px',
-            background: '#fff7e6',
-            border: '1px solid #ffe58f',
-            borderRadius: 6
-          }}
-        >
+        <div className="notice-box">
           {notice}
         </div>
       )}
 
-      <section style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 16 }}>
-        <div>
-          <h2 style={{ fontSize: 18, marginBottom: 8 }}>方剂列表</h2>
+      <section className="content-section">
+        <div className="formula-list">
+          <h2>方剂列表</h2>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {visible.map(({ f, score }, idx) => (
               <li
                 key={`${f.formula_name}-${idx}`}
                 onClick={() => setSelected(f)}
-                style={{
-                  padding: '10px 12px',
-                  border: '1px solid #e5e5e5',
-                  borderRadius: 6,
-                  marginBottom: 8,
-                  cursor: 'pointer',
-                  background:
-                    selected && selected.formula_name === f.formula_name ? '#f0f7ff' : '#fff',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center'
-                }}
+                className={`formula-item ${selected && selected.formula_name === f.formula_name ? 'selected' : ''}`}
                 title="点击查看详情"
               >
-                <span>
+                <span className="formula-name">
                   {f.formula_name}
-                  <span style={{ marginLeft: 8, fontSize: 12, color: '#888' }}>
-                    {getMeridian(f)}
-                  </span>
+                  <span className="formula-meridian">{getMeridian(f)}</span>
                 </span>
                 {score > 0 && (
-                  <span
-                    style={{
-                      fontSize: 12,
-                      color: '#555'
-                    }}
-                  >
-                    {scoreLabel(score)}
-                  </span>
+                  <span className="formula-score">{scoreLabel(score)}</span>
                 )}
               </li>
             ))}
-            {visible.length === 0 && <li>暂无数据或正在加载…</li>}
+            {visible.length === 0 && <li className="no-selection">暂无数据或正在加载…</li>}
           </ul>
         </div>
 
-        <div>
-          <h2 style={{ fontSize: 18, marginBottom: 8 }}>详情</h2>
+        <div className="detail-panel">
+          <h2>详情</h2>
           {visible.length === 0 && (
-            <div>
+            <div className="no-selection">
               未找到完全匹配的经方。可能您的症状比较复杂，建议咨询专业中医师。
             </div>
           )}
-          {visible.length > 0 && !selected && <div>请选择左侧的一个方剂查看详情</div>}
+          {visible.length > 0 && !selected && <div className="no-selection">请选择左侧的一个方剂查看详情</div>}
           {selected && (
-            <div style={{ padding: 12, border: '1px solid #e5e5e5', borderRadius: 6 }}>
-              <h3 style={{ marginTop: 0 }}>{selected.formula_name}</h3>
-              <p style={{ whiteSpace: 'pre-wrap' }}>
-                <strong>原文：</strong>
+            <div>
+              <h3 className="detail-title">
+                {selected.formula_name}
+                <span 
+                  className="detail-meridian"
+                  style={{ background: MERIDIAN_COLORS[selected.six_meridians] || '#FAF8F5' }}
+                >
+                  {selected.six_meridians}
+                </span>
+              </h3>
+              <div className="source-text">
                 {selected.source_text}
-              </p>
-              <div>
-                <strong>组成：</strong>
-                <ul style={{ marginTop: 6 }}>
-                  {(selected.ingredients || []).map((it, i) => (
-                    <li key={i}>
-                      {it.herb}（{it.amount}）
-                    </li>
-                  ))}
-                </ul>
               </div>
-              <p style={{ whiteSpace: 'pre-wrap' }}>
-                <strong>煎服法：</strong>
-                {selected.decoction_method}
-              </p>
+              
+              <div className="section-title">组成</div>
+              <div className="ingredients-list">
+                {(selected.ingredients || []).map((it, i) => (
+                  <div key={i} className="ingredient-item">
+                    <div className="ingredient-name">{it.herb}</div>
+                    <div className="ingredient-amount">{it.amount}</div>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="section-title">煎服法</div>
+              <div className="decoction-method">{selected.decoction_method}</div>
+              
               {selected.modern_diseases && selected.modern_diseases.length > 0 && (
-                <div style={{ marginTop: 12, padding: 10, background: '#f6ffed', border: '1px solid #b7eb8f', borderRadius: 6 }}>
-                  <strong style={{ color: '#389e0d' }}>🏥 现代临床应用：</strong>
-                  <div style={{ marginTop: 6 }}>
+                <div className="modern-diseases" style={{ marginTop: 16 }}>
+                  <span className="modern-diseases-title">🏥 现代临床应用：</span>
+                  <div style={{ marginTop: 8 }}>
                     常用于治疗：{selected.modern_diseases.join('、')}
                   </div>
                 </div>

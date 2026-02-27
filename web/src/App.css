@@ -1,42 +1,337 @@
-#root {
-  max-width: 1280px;
+.app-container {
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 40px 24px;
+  min-height: 100vh;
+}
+
+.app-title {
+  font-family: "Noto Serif SC", "KaiTi", "楷体", "SimSun", serif;
+  font-size: 2.4em;
+  font-weight: 700;
+  color: #364F6B;
   text-align: center;
+  margin-bottom: 32px;
+  letter-spacing: 0.1em;
+  text-shadow: 1px 1px 2px rgba(54, 79, 107, 0.1);
+  padding-top: 20px;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.search-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.search-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #D4C5B0;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #FFFFFF;
+  transition: all 0.25s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.search-input:focus {
+  outline: none;
+  border-color: #364F6B;
+  box-shadow: 0 3 0 0px rgba(54, 79, 107, 0.1);
 }
 
-.card {
-  padding: 2em;
+.search-button {
+  padding: 12px 24px;
+  background: #364F6B;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-.read-the-docs {
+.search-button:hover {
+  background: #2F4F4F;
+  border-color: #2F4F4F;
+}
+
+.reset-button {
+  padding: 12px 20px;
+  background: #FAF8F5;
+  color: #5A5A5A;
+  border: 1px solid #D4C5B0;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.reset-button:hover {
+  background: #F5F2ED;
+  border-color: #B8A895;
+  color: #364F6B;
+}
+
+.meridian-section {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 20px;
+  flex-wrap: wrap;
+}
+
+.meridian-button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #D4C5B0;
+  background: #FAF8F5;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+.meridian-button.selected {
+  border-width: 2px;
+  font-weight: 600;
+}
+
+.tag-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.tag-label {
+  font-size: 13px;
+  color: #364F6B;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.tag-button {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #D4C5B0;
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.tag-button:hover {
+  border-color: #364F6B;
+  background: #F5F2ED;
+}
+
+.notice-box {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: #FFF9E6;
+  border: 1px solid #F0D9B0;
+  border-radius: 8px;
+  color: #8B6914;
+  font-size: 14px;
+}
+
+.content-section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.formula-list {
+  background: #FFFFFF;
+  border: 1px solid #E8E2D9;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(54, 79, 107, 0.05);
+}
+
+.formula-list h2 {
+  font-size: 18px;
+  color: #364F6B;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E8E2D9;
+}
+
+.formula-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.formula-item {
+  padding: 12px 14px;
+  border: 1px solid #E8E2D9;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  background: #FAF8F5;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.formula-item:hover {
+  background: #F5F2ED;
+  border-color: #D4C5B0;
+}
+
+.formula-item.selected {
+  background: #E8F4F8;
+  border-color: #364F6B;
+}
+
+.formula-name {
+  font-weight: 600;
+  color: #2C2C2C;
+}
+
+.formula-meridian {
+  font-size: 12px;
   color: #888;
+  margin-left: 8px;
+}
+
+.formula-score {
+  font-size: 12px;
+  color: #B22222;
+  font-weight: 600;
+}
+
+.detail-panel {
+  background: #FFFFFF;
+  border: 1px solid #E8E2D9;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(54, 79, 107, 0.08);
+}
+
+.detail-title {
+  font-size: 22px;
+  color: #364F6B;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #364F6B;
+}
+
+.detail-meridian {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+
+.source-text {
+  font-family: "Noto Serif SC", "KaiTi", "楷体", "SimSun", serif;
+  font-size: 15px;
+  color: #5A4A3A;
+  background: #FFF9E6;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #B22222;
+  margin: 16px 0;
+  line-height: 1.8;
+}
+
+.section-title {
+  font-size: 15px;
+  color: #364F6B;
+  font-weight: 600;
+  margin: 20px 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #E8E2D9;
+}
+
+.ingredients-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+  background: #FAF8F5;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #E8E2D9;
+}
+
+.ingredient-item {
+  text-align: center;
+  padding: 8px;
+  background: #FFFFFF;
+  border-radius: 6px;
+  border: 1px solid #E8E2D9;
+}
+
+.ingredient-name {
+  font-weight: 600;
+  color: #2C2C2C;
+}
+
+.ingredient-amount {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.decoction-method {
+  background: #F5F8F6;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #D4E5D9;
+  color: #2F4F4F;
+  line-height: 1.7;
+}
+
+.modern-diseases {
+  background: #F6FFED;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #B7EB8F;
+}
+
+.modern-diseases-title {
+  color: #389E0D;
+  font-weight: 600;
+}
+
+.symptom-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.symptom-tag {
+  padding: 4px 10px;
+  background: #F0F0F0;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #666;
+}
+
+.no-selection {
+  text-align: center;
+  color: #999;
+  padding: 60px 20px;
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .content-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .app-container {
+    padding: 20px 16px;
+  }
+  
+  .app-title {
+    font-size: 1.8em;
+  }
 }
