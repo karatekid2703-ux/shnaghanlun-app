@@ -1,6 +1,39 @@
 import { useEffect, useState } from 'react'
-import { normalizeTokensAndExplain } from './symptomDict'
+import { normalizeTokensAndExplain, SYMPTOM_SYNONYMS } from './symptomDict'
 import './App.css'
+
+const POPULAR_MODERN_DISEASES = [
+  '咳嗽',
+  '感冒',
+  '便秘',
+  '失眠',
+  '腹痛',
+  '流感',
+  '腹胀',
+  '焦虑',
+  '虚寒证',
+  '胆囊炎',
+  '慢性胃炎',
+  '风湿性关节炎',
+  '心悸',
+  '水肿',
+  '腹泻',
+  '慢性支气管炎',
+  '肠梗阻',
+  '心力衰竭',
+  '消化不良',
+  '休克',
+  '风寒感冒',
+  '口腔溃疡',
+  '功能性消化不良',
+  '咽喉炎',
+  '支气管哮喘',
+  '痛经',
+  '眩晕',
+  '心律失常',
+  '胃溃疡',
+  '类风湿性关节炎'
+]
 
 function App() {
   const [formulas, setFormulas] = useState([]) // 原始数据
@@ -11,7 +44,10 @@ function App() {
   const [meridian, setMeridian] = useState('六经') // 六经筛选
   const [modernDiseaseTags, setModernDiseaseTags] = useState([]) // 动态生成的现代病标签
   const [showPrescriptionModal, setShowPrescriptionModal] = useState(false) // 抓药单弹窗
-  const [showDisclaimer, setShowDisclaimer] = useState(true) // 免责声明弹窗
+  const [showDisclaimer, setShowDisclaimer] = useState(() => {
+    if (typeof window === 'undefined') return true
+    return !localStorage.getItem('shanghan_disclaimer_accepted')
+  }) // 免责声明弹窗
 
   const toxicHerbs = ["附子", "半夏", "细辛", "甘遂", "大戟", "芫花", "乌头", "天南星", "巴豆", "商陆", "牵牛子"]
   const specialHerbs = ["附子", "乌头", "麻黄", "石膏", "大黄", "芒硝"]
@@ -103,13 +139,6 @@ function App() {
     return '无加减'
   }
 
-  useEffect(() => {
-    const hasAccepted = localStorage.getItem('shanghan_disclaimer_accepted')
-    if (hasAccepted) {
-      setShowDisclaimer(false)
-    }
-  }, [])
-
   const SYMPTOM_TAGS = [
     '发热',
     '恶寒',
@@ -126,67 +155,6 @@ function App() {
     '下利',
     '便秘'
   ]
-
-  const labelMeridian = (f) => {
-    const id = String(f.clause_id || '')
-    const src = String(f.source_text || '')
-    const name = String(f.formula_name || '')
-    if (id.startsWith('Taiyang')) return '太阳病'
-    if (id.startsWith('Yangming')) return '阳明病'
-    if (id.startsWith('Shaoyang')) return '少阳病'
-    if (id.startsWith('Taiyin')) return '太阴病'
-    if (id.startsWith('Shaoyin')) return '少阴病'
-    if (id.startsWith('Jueyin')) return '厥阴病'
-    const mapByName = {
-      // 太阳
-      '麻黄汤': '太阳病',
-      '桂枝汤': '太阳病',
-      '桂枝加葛根汤': '太阳病',
-      '桂枝加厚朴杏子汤': '太阳病',
-      '桂枝去芍药汤': '太阳病',
-      '桂枝去芍药加附子汤': '太阳病',
-      '桂枝麻黄各半汤': '太阳病',
-      '桂枝二麻黄一汤': '太阳病',
-      '大青龙汤': '太阳病',
-      '小青龙汤': '太阳病',
-      '葛根汤': '太阳病',
-      // 阳明
-      '白虎汤': '阳明病',
-      '白虎加人参汤': '阳明病',
-      '调胃承气汤': '阳明病',
-      '小承气汤': '阳明病',
-      '大承气汤': '阳明病',
-      '桃核承气汤': '阳明病',
-      // 少阳
-      '小柴胡汤': '少阳病',
-      '大柴胡汤': '少阳病',
-      '柴胡桂枝汤': '少阳病',
-      '黄芩汤': '少阳病',
-      '黄芩加半夏生姜汤': '少阳病',
-      // 太阴
-      '理中汤': '太阴病',
-      '理中丸': '太阴病',
-      // 少阴
-      '四逆汤': '少阴病',
-      '通脉四逆汤': '少阴病',
-      '四逆加人参汤': '少阴病',
-      '白通汤': '少阴病',
-      '白通加猪胆汁汤': '少阴病',
-      // 厥阴
-      '吴茱萸汤': '厥阴病',
-      // 合病（默认归入太阳-阳明合病）
-      '葛根芩连汤': '太阳阳明合病'
-    }
-    if (mapByName[name]) return mapByName[name]
-    if (src.includes('太阳') && src.includes('阳明')) return '太阳阳明合病'
-    if (src.includes('太阳')) return '太阳病'
-    if (src.includes('阳明')) return '阳明病'
-    if (src.includes('少阳')) return '少阳病'
-    if (src.includes('太阴')) return '太阴病'
-    if (src.includes('少阴')) return '少阴病'
-    if (src.includes('厥阴')) return '厥阴病'
-    return '变证'
-  }
 
   const getMeridian = (f) => {
     const m = f.six_meridians || '变证'
@@ -210,6 +178,7 @@ function App() {
       .split(/[，,、;；\s]+/)
       .map((s) => s.trim())
       .filter(Boolean)
+      .map((t) => SYMPTOM_SYNONYMS[t] || t)
 
   const selectedSymptoms = parseQuery(query).filter(Boolean)
 
@@ -222,21 +191,8 @@ function App() {
         setFormulas(data)
         setVisible(data.map((f) => ({ f, score: 0 })))
         
-        // 动态计算出现频率最高的现代病标签
-        const diseaseCount = {}
-        data.forEach(f => {
-          const diseases = f.modern_diseases || []
-          diseases.forEach(d => {
-            diseaseCount[d] = (diseaseCount[d] || 0) + 1
-          })
-        })
-        // 按出现频率排序，取前15个
-        const sortedDiseases = Object.entries(diseaseCount)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 15)
-          .map(([disease]) => disease)
-        setModernDiseaseTags(sortedDiseases)
-        console.log('现代病标签:', sortedDiseases)
+        setModernDiseaseTags(POPULAR_MODERN_DISEASES)
+        console.log('现代病标签:', POPULAR_MODERN_DISEASES)
       })
       .catch((err) => {
         console.error('读取数据失败:', err)

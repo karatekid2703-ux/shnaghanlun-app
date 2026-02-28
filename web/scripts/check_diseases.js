@@ -1,6 +1,7 @@
 import fs from 'fs'
 
-const data = JSON.parse(fs.readFileSync('./web/public/data/shanghan_sample.json', 'utf-8'))
+const raw = fs.readFileSync('./web/public/data/shanghan_sample.json', 'utf-8')
+const data = JSON.parse(raw.replace(/^\uFEFF/, ''))
 
 console.log('总方剂数:', data.length)
 
